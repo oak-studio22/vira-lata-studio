@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-green: #00ff41;
+  --color-green-light: #00e676;
+  --color-yellow: #ffea00;
+  --color-yellow-muted: #ffbf00;
+  --color-orange: #ff8c00;
+  --color-blue: #0052ff;
+  --color-blue-light: #0084ff;
+  --color-white: #ffffff;
+  --color-offwhite: #e0e0e0;
+  --color-dark: #000000;
+  --color-surface: #050505;
+  --color-surface-raised: #0a0a0a;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.6);
+  --color-text-muted: rgba(255, 255, 255, 0.3);
+  --color-border: rgba(255, 255, 255, 0.08);
+
+  --font-body: 'Montserrat', sans-serif;
+  --font-display: 'Oswald', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  
+  --shadow-neon-green: 0 0 20px rgba(0, 255, 65, 0.2);
+  --shadow-neon-yellow: 0 0 20px rgba(255, 234, 0, 0.2);
+  --shadow-neon-blue: 0 0 20px rgba(0, 82, 255, 0.2);
+  
+  --transition-spring: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --transition-fluid: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { 
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-dark);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+  max-width: 100vw;
+  text-rendering: optimizeLegibility;
+  cursor: none;
+  position: relative;
+}
+
+* {
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Animated Aurora Orbs */
+.bg-aurora {
+  position: fixed;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+  opacity: 0.15;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.aurora-1 { background: var(--color-green); top: -20%; left: -10%; animation: float1 25s infinite alternate; }
+.aurora-2 { background: var(--color-blue); bottom: -20%; right: -10%; animation: float2 30s infinite alternate-reverse; }
+.aurora-3 { background: var(--color-yellow); top: 40%; left: 50%; animation: float3 20s infinite ease-in-out; }
+
+@keyframes float1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(20vw, 15vh) scale(1.2); }
+}
+
+@keyframes float2 {
+  0% { transform: translate(0, 0) scale(1.1); }
+  100% { transform: translate(-25vw, -20vh) scale(0.9); }
+}
+
+@keyframes float3 {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.1; }
+  50% { transform: translate(-40%, -60%) scale(1.3); opacity: 0.2; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0.1; }
+}
+
+
+
+/* ── Typography System ── */
+.t-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.85;
+}
+
+.t-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.t-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--color-green);
+}
+
+/* ── Layout Utilities ── */
+.section-padding {
+  padding: clamp(5rem, 15vh, 12rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.container-wide {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ── Animation Classes ── */
+.fluid-entrance {
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: transform, opacity;
+}
+
+.magnetic-wrap {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* ── Navbar ── */
+.nav-pill {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 100px;
+  padding: 12px 28px;
+  transition: var(--transition-fluid);
+}
+.nav-pill.scrolled {
+  background: rgba(5,5,5,0.8);
+  border-color: rgba(255,255,255,0.05);
+  transform: scale(0.95) translateY(5px);
+}
+
+/* ── Custom Cursor ── */
+.cursor-main {
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease;
+}
+
+.cursor-follower {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1),
+              width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--color-dark); }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-green); }
+
+/* ── Card Stack ── */
+.stack-card {
+  position: sticky;
+  top: 15vh;
+  will-change: transform, filter, opacity;
+}
+
+/* ── Wavy Transitions ── */
+.wavy-divider {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  line-height: 0;
+  z-index: 2;
+}
+
+.wavy-top { top: -1px; }
+.wavy-bottom { bottom: -1px; }
+
+/* ── Foam Transition Effect ── */
+@keyframes foamWave {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(-10px) translateY(3px); }
+  50% { transform: translateX(5px) translateY(-2px); }
+  75% { transform: translateX(8px) translateY(2px); }
+}
+
+@keyframes foamBubble {
+  0%, 100% { 
+    transform: scale(1); 
+    opacity: 0.6;
+  }
+  50% { 
+    transform: scale(1.05); 
+    opacity: 0.8;
+  }
+}
+
+.foam-transition {
+  animation: foamWave 8s ease-in-out infinite;
+}
+
+.foam-bubble {
+  animation: foamBubble 4s ease-in-out infinite;
+}
+
+/* Carousel slideIn animation */
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
